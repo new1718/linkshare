@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="A simple link hub page with clickable platform cards.">
+	<title>Link Hub</title>
+	<style>
+		:root {
+			--bg: #a9abad;
+			--panel: #eef0f4;
+			--card: #ffffff;
+			--text: #111111;
+			--muted: #4c4c4c;
+			--shadow: 0 12px 34px rgba(0, 0, 0, 0.16);
+			--line: rgba(17, 17, 17, 0.08);
+		}
+
+		* {
+			box-sizing: border-box;
+		}
+
+		body {
+			margin: 0;
+			min-height: 100vh;
+			font-family: "Segoe UI", Arial, sans-serif;
+			background: var(--bg);
+			color: var(--text);
+		}
+
+		.page {
+			min-height: 100vh;
+			display: grid;
+			place-items: start center;
+			padding: 28px 16px 40px;
+		}
+
+		.shell {
+			width: min(640px, 100%);
+			background: linear-gradient(180deg, #f4f6f9 0%, var(--panel) 100%);
+			border-radius: 28px;
+			box-shadow: var(--shadow);
+			padding: 28px 18px 24px;
+			position: relative;
+		}
+
+		.topbar {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			margin-bottom: 34px;
+		}
+
+		.icon-btn {
+			width: 44px;
+			height: 44px;
+			border: 0;
+			border-radius: 14px;
+			background: #fff;
+			box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+			display: grid;
+			place-items: center;
+			color: #111;
+			text-decoration: none;
+			font-size: 20px;
+			cursor: pointer;
+		}
+
+		.profile {
+			text-align: center;
+			padding: 0 18px;
+		}
+
+		.avatar {
+			width: 106px;
+			height: 106px;
+			margin: 0 auto 14px;
+			border-radius: 50%;
+			overflow: hidden;
+			background: #fff;
+			box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1);
+			display: grid;
+			place-items: center;
+		}
+
+		.avatar img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			display: block;
+		}
+
+		h1 {
+			margin: 0;
+			font-size: clamp(1.7rem, 3vw, 2.1rem);
+			line-height: 1.1;
+			letter-spacing: -0.04em;
+		}
+
+		.subtitle {
+			margin: 8px 0 0;
+			font-size: 1rem;
+			font-weight: 600;
+			color: #1e1e1e;
+		}
+
+		.links {
+			margin-top: 28px;
+			display: grid;
+			gap: 16px;
+			padding: 0 8px;
+		}
+
+		.link-card {
+			display: grid;
+			grid-template-columns: 58px 1fr 28px;
+			gap: 14px;
+			align-items: center;
+			min-height: 68px;
+			padding: 8px 14px 8px 10px;
+			border-radius: 12px;
+			background: var(--card);
+			box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+			text-decoration: none;
+			color: var(--text);
+			transition: transform 0.18s ease, box-shadow 0.18s ease;
+			border: 1px solid var(--line);
+		}
+
+		.link-card:hover {
+			transform: translateY(-1px);
+			box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+		}
+
+		.thumb {
+			width: 50px;
+			height: 50px;
+			border-radius: 8px;
+			overflow: hidden;
+			background: #ddd;
+			display: grid;
+			place-items: center;
+			flex-shrink: 0;
+		}
+
+		.thumb img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			display: block;
+		}
+
+		.link-title {
+			text-align: center;
+			font-size: 0.9rem;
+			font-weight: 700;
+			letter-spacing: 0.01em;
+		}
+
+		.lock {
+			justify-self: end;
+			color: #222;
+			font-size: 19px;
+			line-height: 1;
+		}
+
+		.footer-note {
+			margin-top: 22px;
+			text-align: center;
+			color: var(--muted);
+			font-size: 0.85rem;
+			padding-bottom: 6px;
+		}
+
+		@media (max-width: 520px) {
+			.page {
+				padding: 12px;
+			}
+
+			.shell {
+				border-radius: 22px;
+				padding: 22px 12px 18px;
+			}
+
+			.links {
+				padding: 0;
+			}
+
+			.link-card {
+				grid-template-columns: 54px 1fr 24px;
+				gap: 10px;
+			}
+
+			.link-title {
+				font-size: 0.82rem;
+			}
+		}
+	</style>
+</head>
+<body>
+	<main class="page">
+		<section class="shell" aria-label="Link hub">
+			<div class="topbar">
+				<button class="icon-btn" type="button" aria-label="Menu">*</button>
+				<a class="icon-btn" href="#" aria-label="Share">↥</a>
+			</div>
+
+			<header class="profile">
+				<div class="avatar" aria-hidden="true">
+					<img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=240&q=80" alt="Profile avatar">
+				</div>
+				<h1>@zynnvario</h1>
+				<p class="subtitle">Save this link for future updates.</p>
+			</header>
+
+			<section class="links" aria-label="Available links">
+				<a class="link-card" href="https://t.me/jduiwndjfudb" target="_blank" rel="noopener noreferrer">
+					<div class="thumb">
+						<img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=120&q=80" alt="Free videos collection">
+					</div>
+					<div class="link-title">FREE VIDEOS COLLECTION</div>
+					<div class="lock">🔒</div>
+				</a>
+
+				<a class="link-card" href="https://t.me/jduiwndjfudb" target="_blank" rel="noopener noreferrer">
+					<div class="thumb">
+						<img src="https://images.unsplash.com/photo-1518459031867-a89b944bffe4?auto=format&fit=crop&w=120&q=80" alt="Online earning">
+					</div>
+					<div class="link-title">ONLINE EARNING</div>
+					<div class="lock">🔒</div>
+				</a>
+
+				<a class="link-card" href="https://t.me/jduiwndjfudb" target="_blank" rel="noopener noreferrer">
+					<div class="thumb">
+						<img src="https://images.unsplash.com/photo-1556740749-887f6717d7e4?auto=format&fit=crop&w=120&q=80" alt="Paid VIP content">
+					</div>
+					<div class="link-title">PAID VIP CONTENT</div>
+					<div class="lock">🔒</div>
+				</a>
+
+				<a class="link-card" href="https://t.me/jduiwndjfudb" target="_blank" rel="noopener noreferrer">
+					<div class="thumb">
+						<img src="https://images.unsplash.com/photo-1489424731084-a5d8b219a5bb?auto=format&fit=crop&w=120&q=80" alt="Daily free videos bot">
+					</div>
+					<div class="link-title">DAILY FREE VIDEOS BOT</div>
+					<div class="lock">🔒</div>
+				</a>
+			</section>
+
+			<div class="footer-note">Tap any card to open the linked platform.</div>
+		</section>
+	</main>
+</body>
+</html>
